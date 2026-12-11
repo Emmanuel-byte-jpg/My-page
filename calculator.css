@@ -1,0 +1,67 @@
+body {
+    background: radial-gradient(
+        circle at 75% 50%,
+    #23005c 0%,
+    #080719 50%,
+     #050516 100%
+    );
+}
+
+.calculator {
+    width: 350px;
+    height: 550px;
+    padding: 28px 2%;
+    background: linear-gradient(
+      90deg, #10182b, #080719, #111057
+    );
+    border-radius: 15px;
+    margin: 50px auto;
+    border-right: 4px solid #8b00ff;
+    border-left: 4px solid #60a5a6;
+    border-top: 4px solid #8b00ff;
+    border-bottom: 4px solid #60a5a6;
+}
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+    gap: 5px; 
+    align-items: center;
+  
+}
+.buttons button {
+    height: 60px;
+    font-size: 20px;
+    font-weight: bolder;
+    border-radius: 8px;
+    cursor: pointer;
+  color: black;
+   background: #a4b8e0;
+  border: 2px solid #a76cd8;
+  width: 100%;
+ }
+.calculator input {
+    width: 96%;
+    height: 60px;
+    text-align: right;
+    font-size: 25px;
+    border-radius: 8px;
+  border: 3px solid #a76cd8;
+  margin-left: auto;
+  margin-right: 0;
+  margin-bottom: 25px;
+  display: block;
+}
+.equal {
+ grid-column: span 2;
+ background: #7d99c4;
+}
+.operator {
+  width:50px;
+}
+.power{
+  width:50px;
+}
+.log {
+  width: 50px;
+}

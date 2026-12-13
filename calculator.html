@@ -13,46 +13,47 @@
        
        <h1 style=" color:pink;"><em>Casio</em></h1>
        <div class="input">
-       <input type="tel" placeholder="0" readonly>
+        <span id="operator"></span>
+       <input type="text" id="display"  placeholder="0" readonly>
        </div>
       
       <div class="buttons">
         <!--First-->
-         <button><em>ON</em></button>
-         <button><em>OFF</em></button>
+         <button>On/Off</button>
+         <button onclick="backspace()">DEL</button>
 
         <!--Second--->
         <button>√</button>
-        <button class="power">^</button>
-        <button class="menu">Menu</button>
-        <button>Sin</button>
-        <button>Cos</button>
-        <button>Tan</button>
-        <button class="log">Log</button>
-        <button>Exp</button>
+        <button onclick="">^</button>
+        <button onclick="openMenu()">Menu</button>
+        <button onclick="scientific('sin')">Sin</button>
+        <button onclick="scientific('cos')">Cos</button>
+        <button onclick="scientific('tan')">Tan</button>
+        <button onclick="scientific('log')">Log</button>
+        <button onclick="inputExp()">Exp</button>
         
-         <button>7</button>
-         <button>8</button>
-         <button>9</button>
-         <button class="operator">÷</button>
-         <button class="operator">×</button>
+         <button onclick="press('7')">7</button>
+         <button onclick="press('8')">8</button>
+         <button onclick="press('9')">9</button>
+         <button class="operator" onclick="chooseOperator('/')">÷</button>
+         <button class="operator" onclick="chooseOperator('*')">*</button>
          
-         <button>4</button>
-         <button>5</button>
-         <button>6</button>
-         <button class="operator">+</button>
-         <button class="operator">-</button>
-         <button>1</button>
-         <button>2</button>
-         <button>3</button>
-           <button>0</button>
+         <button onclick="press('4')">4</button>
+         <button onclick="press('5')">5</button>
+         <button onclick="press('6')">6</button>
+         <button class="operator" onclick="chooseOperator('+')">+</button>
+         <button class="operator" onclick="chooseOperator('-')">-</button>
+         <button onclick="press('1')">1</button>
+         <button onclick="press('2')">2</button>
+         <button onclick="press('3')">3</button>
+           <button onclick="press('0')">0</button>
         
-        <button class="operator">.</button>
+        <button onclick="inputDecimal()">.</button>
         
-         <button class="clear">AC</button>
-        <button class="shift">Shift</button>
-        <button>Ans</button>
-        <button class="equal" btn>=</button>
+         <button class="clear" onclick="clearDisplay()">AC</button>
+        <button onclick="toggleShift()">Shift</button>
+        <button onclick="showAnswer()">Ans</button>
+        <button class="equal" btn onclick="calculate()">=</button>
 
 </div>
 
@@ -61,7 +62,172 @@
       </div>
      
    <script>
-    
+    let lastAnswer = 0;
+    let shiftMode = false;
+    let isOn = true;
+
+    let display =
+    document.getElementById("display")
+
+     //calculator variables
+     let firstNumber = "";
+     let secondNumber = "";
+     let operator = "";
+     let shouldResetScreen = false;
+
+     //1. Enter numbers
+     function press(number) {
+      if (display.value === "Error") {
+        display.value = "";
+      }
+      if (shouldResetScreen) {
+        display.value = "";
+        shouldResetScreen = false;
+      }
+      display.value += number;
+     }
+  //2. Mathmatical operators
+  function chooseOperator(op) {
+    if (display.value === "" || display.value === "Error") 
+    return;
+    if (firstNumber !== "" && operator !== ""
+      && !shouldResetScreen) {
+      calculate();
+    }
+    firstNumber = display.value;
+    operator = op;
+    shouldResetScreen = true;
+  }
+
+  //3. Perform calculation
+  function calculate() {
+    if (firstNumber === "" || operator === ""
+      || display.value === ""
+    ) return;
+    secondNumber = display.value;
+
+    let num1 = Number(firstNumber);
+    let num2 = Number(secondNumber);
+    let answer;
+
+    switch (operator) {
+      case "+":
+      answer = num1 + num2;
+      break;
+      case "-":
+      answer = num1 - num2;
+      break;
+      case "*":
+      answer = num1 * num2;
+      break;
+      case "/":
+      answer = num2 === 0 ? "Error" : 
+      num1 / num2;
+      break;
+
+    }
+    display.value = answer;
+    firstNumber = "";
+    secondNumber = "";
+    operator = "";
+    shouldResetScreen = true;
+  }
+
+  //4. Clear Calculate
+  function clearDisplay() {
+    display.value = "";
+
+    firstNumber = "";
+    secondNumber = "";
+    operator = "";
+
+    shouldResetScreen = false;
+  }
+
+  function backspace() {
+    if (shouldResetScreen || display.value === "Error") {
+      display.value = "";
+      shouldResetScreen = false;
+      return;
+    }
+    display.value = display.value.slice(0, -1);
+  }
+
+  function inputDecimal() {
+    if (shouldResetScreen) {
+      display.value = "0.";
+     shouldResetScreen = false;
+     return;
+    }
+    if (display.value === "Error") {
+      display.value = "0.";
+      return;
+    }
+    if (!display.value.includes(".")) {
+      display.value += ".";
+    }
+  }
+
+  //SCIENTIFIC CALC
+  function showAnswer() {
+    display.value = lastAnswer;
+  }
+  function toggleShift() {
+    shiftMode = !shiftMode;
+  }
+  function inputExp() {
+    if (display.value !== "") {
+      display.value += "e";
+    }
+  }
+  function openMenu() {
+    alert("Scientific Calculator Menu");
+  }
+function scientific(type) {
+  let number = Number(display.value);
+  let result;
+
+  if (shiftMode) {
+    type = {
+      sin: "asin",
+      cos: "acos",
+      tan: "atan",
+    }[type] || type
+  }
+
+  switch (type) {
+    case "sin":
+    result = Math.sin(number * Math.PI / 180);
+    break;
+    case "cos":
+    result = Math.cos(number * Math.PI / 180);
+    break;
+    case "tan":
+    result = Math.tan(number * Math.PI / 180);
+    break;
+    case "log":
+    result = Math.log10(number);
+    break;
+   case "asin":
+    result = Math.asin(number) * 
+    180 / Math.PI;
+    break;
+    case "acos":
+    result = Math.acos(number) * 
+    180 / Math.PI;
+    break;
+    case "atan":
+    result = Math.atan(number) * 
+    180 / Math.PI;
+    break;
+  }
+  display.value = Number.isFinite(result) ?
+  Number(result.toFixed(8)).toString()
+  : "Error";
+  lastAnswer = result;
+  shiftMode = false;
+}
+
    </script>
 
    </body>

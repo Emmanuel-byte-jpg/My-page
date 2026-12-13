@@ -52,6 +52,20 @@ body {
   margin-bottom: 25px;
   display: block;
 }
+
+.input {
+  display: flex;
+  align-items: center;
+  
+}
+#operator {
+  font-size: 25px;
+  font-weight: bold;
+}
+#display {
+  text-align: right;
+  flex: 1;
+}
 .equal {
  grid-column: span 2;
  background: #7d99c4;

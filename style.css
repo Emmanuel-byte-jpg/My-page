@@ -133,7 +133,7 @@ marquee h3 {
 }
 .home-image img {
     width: 100%;
-    max-width: 450px;
+    max-width: 460px;
     box-shadow: 0 0 30px #6d28d9;
     object-fit: fill;
     background: transparent;

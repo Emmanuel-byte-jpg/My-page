@@ -19,7 +19,7 @@
       
       <div class="buttons">
         <!--First-->
-         <button>On/Off</button>
+         <button onclick="togglePower()">On/Off</button>
          <button onclick="backspace()">DEL</button>
 
         <!--Second--->
@@ -183,6 +183,7 @@
   function openMenu() {
     alert("Scientific Calculator Menu");
   }
+
 function scientific(type) {
   let number = Number(display.value);
   let result;
@@ -208,6 +209,7 @@ function scientific(type) {
     case "log":
     result = Math.log10(number);
     break;
+    
    case "asin":
     result = Math.asin(number) * 
     180 / Math.PI;
@@ -227,7 +229,17 @@ function scientific(type) {
   lastAnswer = result;
   shiftMode = false;
 }
+function togglePower() {
+  isOn = !isOn;
 
+  if (!isOn) {
+    display.value = "";
+    document.getElementById("operator").textContent
+    = "";
+  } else {
+    display.value = "0";
+  }
+}
    </script>
 
    </body>

@@ -1,7 +1,7 @@
 
 
 
-alert("javaScript is connected");
+
 
 const menuToggle = 
 document.getElementById("menu-toggle");
